@@ -1,7 +1,7 @@
 {
   "name": "pmnt",
   "displayName": "pmnt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Create Ukrainian NBU QR invoices in your pmnt account from the chat. Payee details come from your account. Payers pay by bank transfer.",
   "author": {
     "name": "pmnt",

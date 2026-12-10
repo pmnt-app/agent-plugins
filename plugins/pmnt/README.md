@@ -6,6 +6,8 @@ in your pmnt account.
 
 - Tools: `create_invoice` (creates an invoice), `list_payees` and
   `list_payment_categories` (read only).
+- Skill: `pmnt-invoices` tells the agent how to use the tools. It is a text
+  file with no scripts.
 - Sign-in: the pmnt sign-in page (`sso.tulz.dev`) opens in your browser. Allow
   **Create invoices**. You do not give your password to the agent.
 - Requirements: a pmnt account at <https://app.pmnt.app> with a business and a

@@ -5,6 +5,13 @@ National Bank of Ukraine). This repository connects AI agents to the pmnt MCP
 server at `https://mcp.pmnt.app`. Then the agent can create invoices in your
 pmnt account from the chat.
 
+The plugin has two parts:
+
+- The MCP server entry. It gives the agent the pmnt tools.
+- The skill `pmnt-invoices`. It tells the agent how to use the tools. It
+  covers the payee, the amount, the validity and the reply after the agent
+  creates the invoice. The skill is a text file. It has no scripts.
+
 ## Requirements
 
 - A pmnt account at [app.pmnt.app](https://app.pmnt.app).
@@ -110,9 +117,18 @@ to the agent. The agent keeps the session and refreshes the token.
 | `plugins/pmnt/.claude-plugin/plugin.json`, `plugins/pmnt/.mcp.json` | Claude Code, Claude Desktop, claude.ai |
 | `plugins/pmnt/plugin.json`, `plugins/pmnt/mcp.json` ([Agent Plugins](https://agent-plugins.org) 1.0.0) | Codex, VS Code and GitHub Copilot CLI |
 | `.antigravity-plugin/plugin.json`, `mcp_config.json` | Google Antigravity (it installs the repository root) |
+| `plugins/pmnt/skills/pmnt-invoices/SKILL.md` ([Agent Skills](https://agentskills.io)) | Claude Code, Claude Desktop, claude.ai, Codex, VS Code and GitHub Copilot CLI |
+| `skills/pmnt-invoices/SKILL.md` | Google Antigravity. It is a copy of the file in `plugins/pmnt/skills`. |
 
 The files hold only the public URL of the MCP server. They hold no client IDs,
 secrets or tokens.
+
+The two `SKILL.md` files must be the same. A workflow compares them on each
+pull request. Change the file in `plugins/pmnt/skills`, then copy it:
+
+```
+cp -R plugins/pmnt/skills/. skills/
+```
 
 ## Links
 

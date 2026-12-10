@@ -1,0 +1,31 @@
+name: Skills Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  same-copies:
+    name: skill copies are the same
+    # GitHub-hosted runner, as in gitleaks.yml: this repository is public.
+    runs-on: ubuntu-latest
+    steps:
+      # Full commit SHA, because this repository requires pinned actions.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Google Antigravity installs the repository root, so it reads
+      # skills/. The other clients read plugins/pmnt/skills/.
+      - name: Compare skills/ with plugins/pmnt/skills/
+        run: diff -r plugins/pmnt/skills skills
+
+      # The Agent Skills format: the directory name is the skill name.
+      - name: Check the skill names
+        run: |
+          for file in plugins/pmnt/skills/*/SKILL.md; do
+            dir=$(basename "$(dirname "$file")")
+            grep -qx "name: $dir" "$file" || { echo "$file: name is not $dir"; exit 1; }
+          done

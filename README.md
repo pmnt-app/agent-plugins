@@ -35,7 +35,25 @@ Or in a Claude Code session:
 
 Then run `/mcp`, select `plugin:pmnt:invoices` and sign in.
 
+If you added PMNT from the Claude directory and you use Claude Code with the
+same account, Claude Code already shows the tools as `claude.ai PMNT`. The
+plugin adds the skill.
+
 ### Claude Desktop and claude.ai
+
+PMNT is a connector in the Claude connector directory.
+
+1. Open [PMNT in the Claude directory](https://pmnt.li/claude-plugin).
+   In Claude Desktop, go to **Customize > Connectors** and enter `PMNT` in the
+   search box.
+2. Click **Connect to Claude** and sign in.
+
+The connector from the directory also works in the Claude mobile apps. Setup
+guide: <https://pmnt.app/mcp/claude>
+
+The connector gives the agent the pmnt tools, but not the skill
+`pmnt-invoices`. To get the tools and the skill, install the plugin
+instead:
 
 1. Open **Customize > Plugins**. Click **Add > Add marketplace** and enter
    `pmnt-app/agent-plugins`.

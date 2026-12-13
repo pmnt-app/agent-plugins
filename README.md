@@ -43,7 +43,7 @@ plugin adds the skill.
 
 PMNT is a connector in the Claude connector directory.
 
-1. Open [PMNT in the Claude directory](https://claude.ai/plugins/pmnt).
+1. Open [PMNT in the Claude directory](https://pmnt.li/claude-plugin).
    In Claude Desktop, go to **Customize > Connectors** and enter `PMNT` in the
    search box.
 2. Click **Connect to Claude** and sign in.
